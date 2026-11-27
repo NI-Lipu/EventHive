@@ -1,6 +1,12 @@
 import express, { Request, Response } from "express";
+import { authRoute } from "./modules/auth/auth.routes";
+import cors from "cors";
+
 const app = express();
 
+app.use(cors({ origin: "http://localhost:3000" }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req: Request, res: Response) => {
     res.status(200).json({
@@ -9,5 +15,7 @@ app.get('/', (req: Request, res: Response) => {
         author: "Niamul Islam Lipu",
     });
 });
+
+app.use('/api/v1/auth', authRoute)
 
 export default app
