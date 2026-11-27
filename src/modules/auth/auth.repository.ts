@@ -1,4 +1,5 @@
 import { pool } from "../../config/db";
+import { IUser } from "./auth.interface";
 
 
 const finduserByeEmail = async (email: string) => {
@@ -9,7 +10,7 @@ const finduserByeEmail = async (email: string) => {
     return result.rows[0];
 }
 
-const signUp = async (payload: any, hashPassword: string) => {
+const signUp = async (payload: IUser, hashPassword: string) => {
     const { name, email, role } = payload
 
     const result = await pool.query(`
