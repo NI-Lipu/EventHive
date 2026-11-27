@@ -1,8 +1,8 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { authService } from './auth.service';
 
 
-const signUp = async (req: Request, res: Response) => {
+const signUp = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const result = await authService.signUp(req.body);
 
@@ -11,12 +11,8 @@ const signUp = async (req: Request, res: Response) => {
             "message": "User registered successfully",
             "data": result
         })
-    } catch (error: any) {
-        return res.status(400).json({
-            "success": false,
-            "message": "Invalid Information",
-            "errors": error.message
-        })
+    } catch (error) {
+        next(error)
     }
 
 }
