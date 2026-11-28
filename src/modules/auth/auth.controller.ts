@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { authService } from './auth.service';
-import { SingupInput } from './auth.validation';
+import { loginInput, SingupInput } from './auth.validation';
 
 
 const signUp = async (req: Request, res: Response, next: NextFunction) => {
@@ -15,9 +15,23 @@ const signUp = async (req: Request, res: Response, next: NextFunction) => {
     } catch (error) {
         next(error)
     }
+}
 
+const login = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const result = await authService.login(req.body as loginInput);
+
+        return res.status(200).json({
+            "success": true,
+            "message": "Login successful",
+            "data": result
+        })
+    } catch (error) {
+        next(error)
+    }
 }
 
 export const authController = {
-    signUp
+    signUp,
+    login
 }

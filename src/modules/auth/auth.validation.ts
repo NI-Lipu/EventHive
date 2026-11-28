@@ -8,12 +8,23 @@ const signupValidationSchema = z.object({
     role: z.enum(["attendee", "organizer"]).default("attendee")
 });
 
-type SingupInput = z.infer<typeof signupValidationSchema>
+const loginValidationSchema = z.object({
+    email: z.email({ error: "Please provide a valid email" }),
+    password: z.string().min(6, { error: "Password must be at least 6 characters" })
+
+})
+
+
 
 
 export const authValidation = {
-    signupValidationSchema
+    signupValidationSchema,
+    loginValidationSchema
 }
+
+type SingupInput = z.infer<typeof signupValidationSchema>
+type loginInput = z.infer<typeof loginValidationSchema>
 export type {
-    SingupInput
+    SingupInput,
+    loginInput
 }
