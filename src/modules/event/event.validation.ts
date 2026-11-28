@@ -31,6 +31,7 @@ const createEventValidationSchema = z.object({
         .nonnegative({ error: "Price cannot be negative" }),
 });
 
+
 export const eventValidation = {
     createEventValidationSchema,
 };

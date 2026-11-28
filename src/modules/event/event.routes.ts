@@ -9,5 +9,6 @@ import { eventValidation } from "./event.validation";
 const router = Router();
 
 router.post('/', validationHandler(eventValidation.createEventValidationSchema), auth("organizer"), eventController.createEvent)
+router.get("/", eventController.getAllEvent);
 
 export const eventRoute = router;

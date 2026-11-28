@@ -7,7 +7,14 @@ const createEvent = async (payload: CreateEventInput, id: number) => {
     return result
 }
 
+const getAllEvent = async (search?:string) => {
+    const result = await eventRepository.getAllEvent(search);
+    return result
+}
+
 export const eventService = {
     createEvent,
+    getAllEvent,
+
 
 }
