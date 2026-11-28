@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt';
 import { authRepository } from "./auth.repository";
 import { AppError } from "../../utils/app-error";
-import { IUser } from './auth.interface';
+import { SingupInput } from './auth.validation';
 
 
-const signUp = async (payload: IUser) => {
+const signUp = async (payload: SingupInput) => {
     const isUserExist = await authRepository.finduserByeEmail(payload.email);
     if (isUserExist) {
         throw new AppError(409, "Email already registered.")
