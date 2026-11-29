@@ -16,6 +16,21 @@ const bookEvent = async (req: Request, res: Response, next: NextFunction) => {
     }
 }
 
+const getUserEvent = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const result = await bookService.getUserEvent(req.user?.id as string);
+
+        return res.status(200).json({
+            "success": true,
+            "message": "Bookings retrieved successfully",
+            "data": result
+        })
+    } catch (error) {
+        next(error);
+    }
+}
+
 export const bookController = {
     bookEvent,
+    getUserEvent
 }

@@ -6,8 +6,8 @@ const bookEvent = async (payload: any, userId: string) => {
     const isExistEvent = await bookRepository.isExistEvent(payload.event_id)
     if (isExistEvent.length === 0) {
         throw new AppError(404, "Event not fount");
-    }    
-    
+    }
+
     if (isExistEvent[0].organizer_id === userId) {
         throw new AppError(403, "You can not book your own events.");
     }
@@ -23,15 +23,20 @@ const bookEvent = async (payload: any, userId: string) => {
     }
 
     const totalPrice = Number(isExistEvent[0].price) * payload.tickets_booked;
-    
-    
 
 
-    const result = await bookRepository.bookEvent(payload,userId,totalPrice);
+
+
+    const result = await bookRepository.bookEvent(payload, userId, totalPrice);
     return result
+}
+
+const getUserEvent = async (userId: string) => {
+    const result = await bookRepository.getUserEvent(userId);
+    return result;
 }
 
 export const bookService = {
     bookEvent,
-
+    getUserEvent
 }
