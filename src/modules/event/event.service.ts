@@ -11,10 +11,14 @@ const getAllEvent = async (search?:string) => {
     const result = await eventRepository.getAllEvent(search);
     return result
 }
+const getSingleEvent = async (id:string) => {
+    const result = await eventRepository.getSingleEvent(id);
+    return result
+}
 
 export const eventService = {
     createEvent,
     getAllEvent,
-
+    getSingleEvent
 
 }

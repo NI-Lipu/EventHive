@@ -1,4 +1,5 @@
 import { pool } from "../../config/db";
+import { AppError } from "../../utils/app-error";
 import { CreateEventInput } from "./event.validation";
 
 
@@ -30,8 +31,49 @@ const getAllEvent = async (search?: string) => {
     return result.rows
 }
 
+const getSingleEvent = async (id: string) => {
+    const eventId = Number(id);
+    if (!Number.isInteger(eventId) || eventId <= 0) {
+        throw new AppError(400, "Invalid event ID")
+    }
+
+    const result = await pool.query(`
+    SELECT * FROM events
+    INNER JOIN users
+    ON events.organizer_id=users.id
+    WHERE events.id=$1
+    `, [id]);
+
+    if (result.rowCount === 0) {
+        throw new AppError(404, "Event not found");
+    }
+
+    const { title, description, category, date, location, total_seats, available_seats, price, organizer_id, name, email, created_at, updated_at } = result.rows[0];
+    const data = {
+        "id": id,
+        "title": title,
+        "description": description,
+        "category": category,
+        "date": date,
+        "location": location,
+        "total_seats": total_seats,
+        "available_seats": available_seats,
+        "price": price,
+        "organizer_id": organizer_id,
+        "organizer": {
+            "id": organizer_id,
+            "name": name,
+            "email": email
+        },
+        "created_at": created_at,
+        "updated_at": updated_at
+    }
+    return data;
+}
+
 export const eventRepository = {
     createEvent,
-    getAllEvent
+    getAllEvent,
+    getSingleEvent
 
 }
