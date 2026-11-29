@@ -31,22 +31,21 @@ const getAllEvent = async (search?: string) => {
     return result.rows
 }
 
-const getSingleEvent = async (id: string) => {
-    const eventId = Number(id);
-    if (!Number.isInteger(eventId) || eventId <= 0) {
-        throw new AppError(400, "Invalid event ID")
-    }
+const isExistEvent = async (id: string) => {
+    const result = await pool.query(`
+    SELECT * FROM events
+    WHERE events.id=$1
+    `, [id]);
+    return result.rowCount;
+}
 
+const getSingleEvent = async (id: string) => {
     const result = await pool.query(`
     SELECT * FROM events
     INNER JOIN users
     ON events.organizer_id=users.id
     WHERE events.id=$1
     `, [id]);
-
-    if (result.rowCount === 0) {
-        throw new AppError(404, "Event not found");
-    }
 
     const { title, description, category, date, location, total_seats, available_seats, price, organizer_id, name, email, created_at, updated_at } = result.rows[0];
     const data = {
@@ -71,9 +70,30 @@ const getSingleEvent = async (id: string) => {
     return data;
 }
 
+const updateEvent = async (payload: any, id: string) => {
+    const { title, description, category, date, location, total_seats, price } = payload
+
+    const result = await pool.query(`
+        UPDATE events
+        SET
+        title=COALESCE($1, title),
+        description=COALESCE($2, description),
+        category=COALESCE($3, category),
+        date=COALESCE($4, date),
+        location=COALESCE($5, location),
+        total_seats=COALESCE($6, total_seats),
+        price=COALESCE($7, price),
+        updated_at=NOW()
+        WHERE id=$8 RETURNING *
+        `, [title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, price ?? null, id]);
+    return result.rows[0];
+}
+
 export const eventRepository = {
     createEvent,
     getAllEvent,
-    getSingleEvent
+    isExistEvent,
+    getSingleEvent,
+    updateEvent
 
 }

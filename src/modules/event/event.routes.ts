@@ -11,5 +11,6 @@ const router = Router();
 router.post('/', validationHandler(eventValidation.createEventValidationSchema), auth("organizer"), eventController.createEvent)
 router.get("/", eventController.getAllEvent);
 router.get("/:id", eventController.getSingleEvent);
+router.patch("/:id", auth("organizer"), eventController.updateEvent);
 
 export const eventRoute = router;

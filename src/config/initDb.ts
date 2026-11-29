@@ -28,11 +28,24 @@ created_at TIMESTAMP DEFAULT NOW(),
 updated_at TIMESTAMP DEFAULT NOW()
 )
 `
+const createBookingsTable =`
+CREATE TABLE IF NOT EXISTS bookings(
+id SERIAL PRIMARY KEY,
+event_id INT NOT NULL REFERENCES events(id),
+attendee_id INT NOT NULL REFERENCES users(id),
+tickets_booked INT NOT NULL CHECK (tickets_booked > 0),
+total_price DECIMAL(10, 2) NOT NULL,
+status VARCHAR(20) NOT NULL CHECK (status IN ('confirmed', 'cancelled')) DEFAULT 'confirmed',
+created_at TIMESTAMP DEFAULT NOW(),
+updated_at TIMESTAMP DEFAULT NOW()
+)
+`
 
 export const initDB = async () => {
     try {
         await pool.query(createUsersTable);
-        await pool.query(createEventsTable)
+        await pool.query(createEventsTable);
+        await pool.query(createBookingsTable);
     } catch (error) {
         console.error(error);
 
