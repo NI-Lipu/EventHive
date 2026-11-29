@@ -36,7 +36,7 @@ const isExistEvent = async (id: string) => {
     SELECT * FROM events
     WHERE events.id=$1
     `, [id]);
-    return result.rowCount;
+    return result.rows;
 }
 
 const getSingleEvent = async (id: string) => {
@@ -89,11 +89,19 @@ const updateEvent = async (payload: any, id: string) => {
     return result.rows[0];
 }
 
+const deleteEvent = async (id: string) => {
+    await pool.query(`
+    DELETE FROM events WHERE id=$1
+    `, [id]);
+    return null;
+}
+
 export const eventRepository = {
     createEvent,
     getAllEvent,
     isExistEvent,
     getSingleEvent,
-    updateEvent
+    updateEvent,
+    deleteEvent
 
 }
