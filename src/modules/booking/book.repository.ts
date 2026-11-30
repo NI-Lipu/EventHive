@@ -20,7 +20,7 @@ const bookEvent = async (payload: any, userId: string, totalPrice: number) => {
     return result.rows[0]
 }
 
-const decreaseEventAvailableTickets = async (id: string, availableSeats: number) => {
+const updateEventAvailableTickets = async (id: string, availableSeats: number) => {
     await pool.query(`
     UPDATE events
     SET
@@ -57,10 +57,10 @@ const getUserBooking = async (userId: string) => {
         return {
             id: booking_id,
             event: {
-                id: event_id,
-                title: title,
-                date: date,
-                location: location,
+              id: event_id,
+              title: title,
+              date: date,
+              location: location,
             },
             tickets_booked: tickets_booked,
             total_price: total_price,
@@ -80,21 +80,21 @@ const isExistBooking = async (id: string) => {
 }
 
 const cancelBooking = async (bookingID: string) => {
-    // const result = await pool.query(`
-    //     UPDATE bookings
-    //     SET
-    //     status=COALESCE($1, status),
-    //     updated_at=NOW()
-    //     WHERE id=$2
-    //     RETURNING *
-    //     `, ["cancelled", bookingID]);
-    // return result.rows[0];
+    const result = await pool.query(`
+        UPDATE bookings
+        SET
+        status=COALESCE($1, status),
+        updated_at=NOW()
+        WHERE id=$2
+        RETURNING *
+        `, ["cancelled", bookingID]);
+    return result.rows[0];
 
 }
 
 export const bookRepository = {
     bookEvent,
-    decreaseEventAvailableTickets,
+    updateEventAvailableTickets,
     isExistEvent,
     getUserBooking,
     isExistBooking,

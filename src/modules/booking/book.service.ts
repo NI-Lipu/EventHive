@@ -20,17 +20,17 @@ const bookEvent = async (payload: any, userId: string) => {
 
     if (isExistEvent[0].available_seats < payload.tickets_booked) {
         throw new AppError(400, "There is no seats available.");
-    }    
+    }
 
     const totalPrice = Number(isExistEvent[0].price) * payload.tickets_booked;
 
 
     const result = await bookRepository.bookEvent(payload, userId, totalPrice);
-    
-    const availableSeats= isExistEvent[0].available_seats-payload.tickets_booked;
-    await bookRepository.decreaseEventAvailableTickets(payload.event_id as string, availableSeats as number)
 
-    
+    const availableSeats = isExistEvent[0].available_seats - payload.tickets_booked;
+    await bookRepository.updateEventAvailableTickets(payload.event_id as string, availableSeats as number)
+
+
 
     return result
 }
@@ -67,12 +67,13 @@ const cancelBooking = async (userId: string, bookingID: string) => {
         throw new AppError(400, "This event has already passed.");
     }
 
-console.log(event[0].available_seats);
-console.log(isExistBooking[0].tickets_booked);
-
+    
+    const availableSeats = event[0].available_seats + isExistBooking[0].tickets_booked;
+    
 
     const result = await bookRepository.cancelBooking(bookingID);
-    await bookRepository
+    
+    await bookRepository.updateEventAvailableTickets(event[0].id, availableSeats)
     return result;
 }
 
