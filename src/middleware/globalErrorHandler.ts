@@ -6,7 +6,7 @@ export const globalErrorHandler = (error: Error, req: Request, res: Response, ne
     if (error instanceof ZodError) {
         return res.status(400).json({
             success: false,
-            message: "Validation failed",
+            message: "Validation Error",
             errors: error.issues.map(issue => ({
                 field: issue.path.join("."),
                 message: issue.message,

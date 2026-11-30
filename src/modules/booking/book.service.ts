@@ -36,7 +36,44 @@ const getUserEvent = async (userId: string) => {
     return result;
 }
 
+const cancelBooking = async (userId: string, bookingID: string) => {
+    const checkBookingId = Number(bookingID);
+    if (!Number.isInteger(checkBookingId) || checkBookingId <= 0) {
+        throw new AppError(400, "Invalid booking ID")
+    }
+
+    const isExistBooking = await bookRepository.isExistBooking(bookingID);
+
+    if (isExistBooking.length === 0) {
+        throw new AppError(404, "Booking not fount");
+    }
+
+    if (isExistBooking[0].attendee_id !== userId) {
+        throw new AppError(403, "You are not eligible to cancle this booking");
+    }
+
+    if (isExistBooking[0].status === "cancelled") {
+        throw new AppError(409, "The booking has already cancelled");
+    }
+
+    const event = await bookRepository.isExistEvent(isExistBooking[0].event_id);
+    const eventDate = new Date(event[0].date)
+    const today = new Date()
+    if (eventDate < today) {
+        throw new AppError(400, "This event has already passed.");
+    }
+
+console.log(event[0].available_seats);
+console.log(isExistBooking[0].tickets_booked);
+
+
+    const result = await bookRepository.cancelBooking(bookingID);
+    await bookRepository
+    return result;
+}
+
 export const bookService = {
     bookEvent,
-    getUserEvent
+    getUserEvent,
+    cancelBooking
 }
