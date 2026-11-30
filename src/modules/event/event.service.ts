@@ -79,6 +79,13 @@ const deleteEvent = async (id: string, userId: string) => {
         throw new AppError(403, "You are not eligible to delete this event");
     }
 
+    const bookings = await eventRepository.confirmedBooking(id as string);
+    const statusArr = bookings.map(booking => booking.status)
+    if (statusArr.includes("confirmed")) {
+        throw new AppError(400, "Cannot delete event because it has confirmed bookings")
+    }
+
+    await eventRepository.deleteCancelledBookings(id as string);
     await eventRepository.deleteEvent(id);
 
 }

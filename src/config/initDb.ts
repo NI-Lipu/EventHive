@@ -31,8 +31,8 @@ updated_at TIMESTAMP DEFAULT NOW()
 const createBookingsTable =`
 CREATE TABLE IF NOT EXISTS bookings(
 id SERIAL PRIMARY KEY,
-event_id INT NOT NULL REFERENCES events(id),
-attendee_id INT NOT NULL REFERENCES users(id),
+event_id INT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+attendee_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 tickets_booked INT NOT NULL CHECK (tickets_booked > 0),
 total_price DECIMAL(10, 2) NOT NULL,
 status VARCHAR(20) NOT NULL CHECK (status IN ('confirmed', 'cancelled')) DEFAULT 'confirmed',

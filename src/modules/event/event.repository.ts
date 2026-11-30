@@ -90,11 +90,24 @@ const updateEvent = async (payload: any, id: string, availableSeats: number) => 
     return result.rows[0];
 }
 
+const confirmedBooking = async (id: string) => {
+    const result = await pool.query(`
+    SELECT * FROM bookings
+    WHERE bookings.event_id=$1
+    `, [id]);
+    return result.rows
+}
+
 const deleteEvent = async (id: string) => {
     await pool.query(`
     DELETE FROM events WHERE id=$1
     `, [id]);
     return null;
+}
+const deleteCancelledBookings = async (id: string) => {
+    await pool.query(`
+    DELETE FROM bookings WHERE id=$1
+    `, [id]);
 }
 
 export const eventRepository = {
@@ -103,6 +116,8 @@ export const eventRepository = {
     isExistEvent,
     getSingleEvent,
     updateEvent,
-    deleteEvent
+    deleteEvent,
+    confirmedBooking,
+    deleteCancelledBookings
 
 }
