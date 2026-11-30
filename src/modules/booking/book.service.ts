@@ -20,19 +20,23 @@ const bookEvent = async (payload: any, userId: string) => {
 
     if (isExistEvent[0].available_seats < payload.tickets_booked) {
         throw new AppError(400, "There is no seats available.");
-    }
+    }    
 
     const totalPrice = Number(isExistEvent[0].price) * payload.tickets_booked;
 
 
-
-
     const result = await bookRepository.bookEvent(payload, userId, totalPrice);
+    
+    const availableSeats= isExistEvent[0].available_seats-payload.tickets_booked;
+    await bookRepository.decreaseEventAvailableTickets(payload.event_id as string, availableSeats as number)
+
+    
+
     return result
 }
 
-const getUserEvent = async (userId: string) => {
-    const result = await bookRepository.getUserEvent(userId);
+const getUserBooking = async (userId: string) => {
+    const result = await bookRepository.getUserBooking(userId);
     return result;
 }
 
@@ -74,6 +78,6 @@ console.log(isExistBooking[0].tickets_booked);
 
 export const bookService = {
     bookEvent,
-    getUserEvent,
+    getUserBooking,
     cancelBooking
 }

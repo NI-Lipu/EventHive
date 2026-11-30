@@ -16,9 +16,9 @@ const bookEvent = async (req: Request, res: Response, next: NextFunction) => {
     }
 }
 
-const getUserEvent = async (req: Request, res: Response, next: NextFunction) => {
+const getUserBooking = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const result = await bookService.getUserEvent(req.user?.id as string);
+        const result = await bookService.getUserBooking(req.user?.id as string);
 
         return res.status(200).json({
             "success": true,
@@ -29,6 +29,7 @@ const getUserEvent = async (req: Request, res: Response, next: NextFunction) => 
         next(error);
     }
 }
+
 const cancelBooking = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const userID=req.user?.id;
@@ -48,6 +49,6 @@ const cancelBooking = async (req: Request, res: Response, next: NextFunction) =>
 
 export const bookController = {
     bookEvent,
-    getUserEvent,
+    getUserBooking,
     cancelBooking
 }
