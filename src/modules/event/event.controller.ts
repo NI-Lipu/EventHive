@@ -52,11 +52,9 @@ const getSingleEvent = async (req: Request, res: Response, next: NextFunction) =
 const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const payload = req.body;
-        if (Object.keys(payload).length === 0) {
-            throw new AppError(400, "At least one field is required to update the event.")
-        }
+        const organizerId=req.user?.id;
 
-        const result = await eventService.updateEvent(payload as any, req.params.id as string);
+        const result = await eventService.updateEvent(payload as any, req.params.id as string, organizerId as string);
 
         return res.status(200).json({
             "success": true,

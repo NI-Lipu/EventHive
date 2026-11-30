@@ -70,7 +70,7 @@ const getSingleEvent = async (id: string) => {
     return data;
 }
 
-const updateEvent = async (payload: any, id: string) => {
+const updateEvent = async (payload: any, id: string, availableSeats: number) => {
     const { title, description, category, date, location, total_seats, price } = payload
 
     const result = await pool.query(`
@@ -83,9 +83,10 @@ const updateEvent = async (payload: any, id: string) => {
         location=COALESCE($5, location),
         total_seats=COALESCE($6, total_seats),
         price=COALESCE($7, price),
+        available_seats=COALESCE($8, available_seats),
         updated_at=NOW()
-        WHERE id=$8 RETURNING *
-        `, [title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, price ?? null, id]);
+        WHERE id=$9 RETURNING *
+        `, [title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, price ?? null, availableSeats, id]);
     return result.rows[0];
 }
 

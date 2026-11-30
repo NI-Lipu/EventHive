@@ -18,10 +18,10 @@ const getSingleEvent = async (id: string) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
         throw new AppError(400, "Invalid event ID")
     }
-    
+
     const isExistEvent = await eventRepository.isExistEvent(id);
-    
-    if (isExistEvent.length===0) {
+
+    if (isExistEvent.length === 0) {
         throw new AppError(404, "Event not found");
     }
 
@@ -29,7 +29,11 @@ const getSingleEvent = async (id: string) => {
     return result
 }
 
-const updateEvent = async (payload: any, id: string) => {
+const updateEvent = async (payload: any, id: string, organizerId: string) => {
+    if (!payload || Object.keys(payload).length === 0) {
+        throw new AppError(400, "At least one field is required to update the event.")
+    }
+
     const eventId = Number(id);
     if (!Number.isInteger(eventId) || eventId <= 0) {
         throw new AppError(400, "Invalid event ID")
@@ -40,7 +44,23 @@ const updateEvent = async (payload: any, id: string) => {
         throw new AppError(404, "Event not found");
     }
 
-    const result = await eventRepository.updateEvent(payload, id);
+    if (isExistEvent[0].organizer_id !== organizerId) {
+        throw new AppError(403, "You are not eligible to update this event.");
+    }
+
+
+    if (payload.total_seats) {
+        const soldSeats = isExistEvent[0].total_seats - isExistEvent[0].available_seats;
+        const availableSeats = payload.total_seats - soldSeats;
+        if (availableSeats < 0) {
+            throw new AppError(400, "Total seats cannot be less than the number of already booked seats")
+        }
+        const result = await eventRepository.updateEvent(payload, id, availableSeats);
+        return result
+    }
+
+
+    const result = await eventRepository.updateEvent(payload, id, isExistEvent[0].available_seats);
     return result
 }
 
