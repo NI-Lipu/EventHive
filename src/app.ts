@@ -4,6 +4,7 @@ import cors from "cors";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { eventRoute } from "./modules/event/event.routes";
 import { bookRoute } from "./modules/booking/book.routes";
+import { success } from "zod";
 
 const app = express();
 
@@ -22,6 +23,13 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/api/v1/auth', authRoute)
 app.use('/api/v1/events', eventRoute)
 app.use('/api/v1/bookings', bookRoute)
+
+app.use((req,res)=>{
+    res.status(404).json({
+        success:false,
+        message: `Route not found: ${req.method} ${req.originalUrl}`
+    })
+})
 
 app.use(globalErrorHandler)
 
