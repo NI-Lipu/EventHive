@@ -14,7 +14,7 @@ A RESTful backend for managing community events and ticket bookings. EventHive p
 |---|---|
 | Live API: | [EventHive Live API](https://event-hive-beta.vercel.app/) |
 | GitHub Repository: | [EventHive GitHub Ropo](https://github.com/NI-Lipu/EventHive) |
-| Interview Video: |  |
+| Interview Video: |[Google Drive Link](https://drive.google.com/file/d/1gX0hkkmJ61QthExcKtlKttLWI2OrKalz/view?usp=drivesdk)  |
 
 
 

@@ -4,7 +4,6 @@ import cors from "cors";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { eventRoute } from "./modules/event/event.routes";
 import { bookRoute } from "./modules/booking/book.routes";
-import { success } from "zod";
 
 const app = express();
 
