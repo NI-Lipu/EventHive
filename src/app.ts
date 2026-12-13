@@ -4,6 +4,7 @@ import cors from "cors";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { eventRoute } from "./modules/event/event.routes";
 import { bookRoute } from "./modules/booking/book.routes";
+import { endPointOverview } from "./end-point-overview";
 
 const app = express();
 
@@ -13,9 +14,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req: Request, res: Response) => {
     res.status(200).json({
-        success: true,
-        message: "This is root route",
-        author: "Niamul Islam Lipu",
+        endPointOverview
     });
 });
 
